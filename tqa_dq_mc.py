@@ -7,7 +7,14 @@ import torch
 import sys
 import argparse
 import os
+import logging
+from transformers import logging as hf_logging
 
+# 1. 压制 HuggingFace Transformers 的特定警告
+hf_logging.set_verbosity_error()
+
+# 2. 或者更精细地只压制 tokenization 的警告 (推荐)
+logging.getLogger("transformers.tokenization_utils_base").setLevel(logging.ERROR)
 # --- MODIFICATION START: 导入新旧两个模型类 ---
 from aux_methods import get_data_dq, training_dq, SpatiallyAwareISAAQ, ResnetRobertaBUTD
 
